@@ -7,37 +7,40 @@ from app_utils import CKD_SOURCE_NAME, analysis_numeric_columns, is_ckd_example,
 
 ROOT = Path(__file__).resolve().parents[1]
 st.title("Data Explorer")
-st.caption("Load the prepared CKD example, test with UCI Adult, or upload any CSV/Excel dataset.")
+st.caption("Inspect the dataset exactly as loaded, before cleaning or any other operation.")
 
-c1, c2, c3 = st.columns(3)
-with c1:
-    if st.button("Load CKD example", type="primary", width="stretch"):
-        frame = pd.read_csv(ROOT / "outputs" / "stage1_qa_followup" / "CKD_Cleaned_Stage1.csv")
-        set_loaded_dataset(st.session_state, frame, CKD_SOURCE_NAME)
-        st.success("CKD example loaded: 6,326 rows. Target and the 13 model features are already fixed.")
-with c2:
-    if st.button("Load Adult test dataset", width="stretch"):
-        frame = pd.read_csv(ROOT / "test_datasets" / "adult.csv")
-        set_loaded_dataset(st.session_state, frame, "UCI Adult test dataset")
-        st.success(f"Adult loaded: {len(frame):,} rows. Suggested target: income.")
-with c3:
-    st.caption("Uploading a new file clears old preprocessing, training and prediction results.")
+frame = st.session_state.get("current_frame")
+with st.expander("Load or replace dataset", expanded=frame is None):
+    st.caption("Load the prepared CKD example, test with UCI Adult, or upload any CSV/Excel dataset. "
+               "Loading a new dataset clears old preprocessing, training and prediction results.")
+    c1, c2 = st.columns(2)
+    with c1:
+        if st.button("Load CKD example", type="primary", width="stretch"):
+            frame = pd.read_csv(ROOT / "outputs" / "stage1_qa_followup" / "CKD_Cleaned_Stage1.csv")
+            set_loaded_dataset(st.session_state, frame, CKD_SOURCE_NAME)
+            st.success("CKD example loaded: 6,326 rows. Target and the 13 model features are already fixed.")
+    with c2:
+        if st.button("Load Adult test dataset", width="stretch"):
+            frame = pd.read_csv(ROOT / "test_datasets" / "adult.csv")
+            set_loaded_dataset(st.session_state, frame, "UCI Adult test dataset")
+            st.success(f"Adult loaded: {len(frame):,} rows. Suggested target: income.")
 
-uploaded = st.file_uploader("Or upload your own CSV or Excel file", type=["csv", "xlsx", "xls"], key="data_upload")
-if uploaded is not None:
-    signature = (uploaded.name, uploaded.size)
-    if st.session_state.get("upload_signature") != signature:
-        try:
-            frame = read_uploaded(uploaded)
-            set_loaded_dataset(st.session_state, frame, uploaded.name)
-            st.session_state.upload_signature = signature
-            st.success(f"Loaded {len(frame):,} rows and {len(frame.columns)} columns from {uploaded.name}.")
-        except Exception as error:
-            st.error(f"Could not read the file: {error}")
+    uploaded = st.file_uploader("Or upload your own CSV or Excel file", type=["csv", "xlsx", "xls"], key="data_upload")
+    if uploaded is not None:
+        signature = (uploaded.name, uploaded.size)
+        if st.session_state.get("upload_signature") != signature:
+            try:
+                frame = read_uploaded(uploaded)
+                set_loaded_dataset(st.session_state, frame, uploaded.name)
+                st.session_state.upload_signature = signature
+                st.success(f"Loaded {len(frame):,} rows and {len(frame.columns)} columns from {uploaded.name}.")
+            except Exception as error:
+                st.error(f"Could not read the file: {error}")
 
 frame = st.session_state.get("current_frame")
 if frame is not None:
-    st.caption(f"Current source: **{st.session_state.get('data_source_name', 'Uploaded data')}**")
+    st.caption(f"Current source: **{st.session_state.get('data_source_name', 'Uploaded data')}** · "
+               f"{len(frame):,} rows × {len(frame.columns)} columns · shown as loaded, before cleaning")
     tab_first, tab_last, tab_types = st.tabs(["First rows", "Last rows", "Columns & statistics"])
     with tab_first:
         st.dataframe(frame.head(100), hide_index=True, height=330, width="stretch")
