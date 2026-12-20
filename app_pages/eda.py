@@ -88,6 +88,8 @@ with tab_target:
             top = data[column].value_counts().head(12).index
             data = data[data[column].isin(top)]
             rates = pd.crosstab(data[column], data[target], normalize="index").mul(100)
+            if ckd_mode:
+                rates = rates.reindex(columns=[c for c in ["No CKD label (0)", "CKD label (1)"] if c in rates.columns])
             st.dataframe(rates.style.format("{:.1f}%"), width="stretch")
             st.caption("Each row sums to 100%, so categories of different sizes can be compared fairly.")
             if data[column].nunique() >= 12 and display_series(frame, column, ckd_mode).nunique() > 12:
