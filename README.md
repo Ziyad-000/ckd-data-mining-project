@@ -213,10 +213,10 @@ calibration and threshold analysis.
 
 Faculty of Computers and Information, Assiut University
 
-- Ziyad Sayed — زياد سيد عبدالتواب محمد
-- أحمد عباس حسين احمد
-- عمر احمد عبدالعزيز علي
-- محمد حسين السيد عمر
+- Ziyad Sayed
+- Ahmed Abbas Hussein Ahmed
+- Omar Ahmed Abdelaziz Ali
+- Mohamed Hussein Elsayed Omar
 
 ## References
 
