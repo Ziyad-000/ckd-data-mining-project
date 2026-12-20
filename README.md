@@ -99,11 +99,13 @@ A model that "predicts" CKD from eGFR would only be re-deriving its own label.
 3. **EDA & visualisation** — distributions, target-wise comparisons,
    correlation heatmap, skewness (log1p view for heavily skewed labs),
    missingness charts. Correlation is treated as association, never causation.
-4. **Preprocessing** — median imputation for numeric columns, mode for
-   categorical, one-hot encoding (no invented ordering for nominal
-   categories), standard scaling — all inside an sklearn `Pipeline` /
-   `ColumnTransformer`, so preprocessing is learned from training data only
-   and applied identically to test and prediction inputs.
+4. **Preprocessing** — median imputation for numeric columns; categorical
+   and structural missing values kept as an explicit `Unknown / not
+   applicable` category; one-hot encoding (no invented ordering for nominal
+   categories); standard scaling only for Logistic Regression, KNN, and
+   Soft Voting — all inside an sklearn `Pipeline` / `ColumnTransformer`, so
+   preprocessing is learned from training data only and applied identically
+   to test and prediction inputs.
 5. **Modelling** — Dummy baseline, Logistic Regression, KNN, Decision Tree,
    Random Forest, Gradient Boosting (ensembles), plus Soft Voting in the app;
    stratified split, cross-validation for selection and tuning.
@@ -120,8 +122,8 @@ The application was verified end-to-end on an unrelated real dataset —
 **UCI Adult** (48,842 × 15) — from upload through cleaning, EDA,
 visualisation, training, prediction and export, with no code changes. This
 validates application generality; it is not a UCI benchmark or a CKD
-validation. (The Adult CSV is documented in `test_datasets/`; due to its
-size it may need to be added to a fresh clone manually.)
+validation. The Adult files and their documentation are in `test_datasets/`;
+the application loads `adult.csv` directly.
 
 ---
 
@@ -138,10 +140,10 @@ target and sensible default features.
 | Data Explorer | Upload CSV/Excel; inspect columns, types, head/tail, statistics |
 | Data Cleaning | Choose and apply cleaning operations with before/after feedback |
 | EDA | Distributions, correlations, group-by summaries, patterns |
-| Visualization | Interactive Plotly charts: histogram, bar, pie, box, scatter, line, count, correlation heatmap, with filtering |
-| Preprocessing | Imputation, encoding and scaling choices |
-| Machine Learning | Target/feature selection, train & compare models, confusion matrix, best model by CV F1 |
-| Prediction | Single-record form or batch upload; label + probability |
+| Visualization | Interactive Plotly charts: histogram, bar, box, scatter, line, count, and correlation heatmap, with an optional log scale for highly skewed values |
+| Preprocessing | Fixed leakage-safe CKD settings; for uploaded datasets, target/feature, imputation, encoding, scaling, split, and random-state choices |
+| Machine Learning | Train & compare seven models including Soft Voting; CV/test metrics, ROC curves, confusion matrix, best model by CV F1 |
+| Prediction | CKD single-record form and batch upload; session-model batch upload; label + probability |
 | Export | Download cleaned dataset (CSV/Excel), results and trained model |
 
 ---
@@ -184,7 +186,7 @@ CKD_Prediction_Project/
 ├── test_datasets/           # UCI Adult generality test (+ documentation)
 ├── tests/                   # 30 unit tests
 ├── report/                  # Final report (Markdown source + generated PDF)
-└── presentation/            # Presentation generator and defense questions
+└── presentation/            # Animated PPTX, static PDF, generator, defense questions
 ```
 
 ---
