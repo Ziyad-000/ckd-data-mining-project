@@ -586,7 +586,9 @@ def build_chart(frame: pd.DataFrame, chart_type: str, x: str | None = None, y: s
         fig = px.box(data, y=x, points="outliers", color_discrete_sequence=CHART_COLORS, log_y=use_log)
         fig.update_traces(hovertemplate=f"{x}: %{{y:,.3~g}}<extra></extra>")
         title = f"Box plot of {x}" + (" (log scale)" if use_log else "")
-        return _style_figure(fig, title, "", f"{x} (log scale)" if use_log else x)
+        fig = _style_figure(fig, title, "", f"{x} (log scale)" if use_log else x)
+        fig.update_yaxes(tickformat=",d")
+        return fig
 
     if chart_type == "Bar":
         if not x or x not in frame.columns or not y or y not in numeric:

@@ -34,15 +34,18 @@ try:
         x = st.selectbox("Numeric measurement", numeric, index=default, key="viz_numeric")
         info = skew_summary(frame[x])
         highly_skewed = abs(info["skew"]) > 2 and info["min"] >= 0
+        box_log_blocked = chart_type == "Box" and info["min"] <= 0
         log_scale = st.toggle(
-            "Log scale (for highly skewed values)", value=highly_skewed,
-            key=f"viz_log_{chart_type}_{x}",
+            "Log scale (for highly skewed values)", value=highly_skewed and not box_log_blocked,
+            key=f"viz_log_{chart_type}_{x}", disabled=box_log_blocked,
             help="Compresses very large values so the shape is readable. It changes only the display, not the data, and does not fix missing values.",
         )
+        if box_log_blocked and highly_skewed:
+            st.caption("Log axis is unavailable for this Box plot because the column contains zero or negative values, which a log axis cannot show. Use the Histogram log1p view instead.")
         st.caption(
             f"n={info['count']:,} · median {format_number(info['median'])} · mean {format_number(info['mean'])} · "
             f"max {format_number(info['max'])} · skewness {info['skew']:.2f}."
-            + (" Highly skewed: log scale is recommended." if highly_skewed else "")
+            + (" Highly skewed: log scale is recommended." if highly_skewed and not box_log_blocked else "")
         )
     elif chart_type in {"Bar", "Count"}:
         options = categorical or frame.columns.tolist()
