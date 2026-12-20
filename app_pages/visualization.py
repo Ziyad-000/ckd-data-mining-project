@@ -48,7 +48,15 @@ try:
         options = categorical or frame.columns.tolist()
         default_name = "ethnicity" if "ethnicity" in options else ("workclass" if "workclass" in options else options[0])
         x = st.selectbox("Category column", options, index=options.index(default_name), key="viz_category")
-        st.caption("Bars show counts; labels on top show the share of all rows. The 20 most frequent values are shown, the rest are grouped as Other.")
+        if chart_type == "Bar":
+            if not numeric:
+                st.warning("Bar needs a numeric measurement column.")
+                st.stop()
+            default_y = "age" if "age" in numeric else numeric[0]
+            y = st.selectbox("Numeric measurement (mean)", numeric, index=numeric.index(default_y), key="viz_bar_y")
+            st.caption("Bars show the mean of the numeric measurement in each category, sorted high to low. The 20 highest categories are shown.")
+        else:
+            st.caption("Bars show counts; labels on top show the share of all rows. The 20 most frequent values are shown, the rest are grouped as Other.")
         if ckd_mode and x in {"insulin_use", "diabetes_pills", "current_smoker"}:
             st.info("This question only applies to a subgroup, so many values are 'Not applicable / missing'. That is structural missingness, not a value to log-transform.")
     elif chart_type in {"Scatter", "Line"}:
@@ -71,9 +79,9 @@ try:
             help="Display only. It does not change the data or fix missing values.",
         )
         if chart_type == "Line":
-            st.caption("Y is averaged for each X value, then sorted. Categorical X shows mean Y per category, never raw row order.")
+            st.caption("Y is averaged for each X value. Numeric X is sorted by X; categorical X is sorted by mean Y and does not imply a time trend. Never raw row order.")
         else:
-            st.caption("Large datasets are sampled to at most 5,000 points for readability; the sample uses a fixed seed.")
+            st.caption("Large datasets are sampled to at most 5,000 points for readability; the sample uses a fixed seed. Categorical X shows the 20 most frequent categories.")
 
     fig = build_chart(frame, chart_type, x, y, log_scale=log_scale, ckd_mode=ckd_mode)
     st.plotly_chart(fig, width="stretch")

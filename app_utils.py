@@ -563,6 +563,8 @@ def build_chart(frame: pd.DataFrame, chart_type: str, x: str | None = None, y: s
         if values.empty:
             raise ValueError(f"'{x}' has no numeric values to plot.")
         use_log = bool(log_scale and values.min() >= 0 and values.max() > 0)
+        if chart_type == "Box":
+            use_log = bool(log_scale and values.min() > 0)
         if chart_type == "Histogram":
             if use_log:
                 plotted = np.log1p(values)
@@ -586,7 +588,22 @@ def build_chart(frame: pd.DataFrame, chart_type: str, x: str | None = None, y: s
         title = f"Box plot of {x}" + (" (log scale)" if use_log else "")
         return _style_figure(fig, title, "", f"{x} (log scale)" if use_log else x)
 
-    if chart_type in {"Bar", "Count"}:
+    if chart_type == "Bar":
+        if not x or x not in frame.columns or not y or y not in numeric:
+            raise ValueError("Choose a category column and a numeric measurement.")
+        data = pd.DataFrame({x: display_series(frame, x, ckd_mode), y: pd.to_numeric(frame[y], errors="coerce")}).dropna(subset=[y])
+        grouped = data.groupby(x, as_index=False).agg(**{y: (y, "mean"), "rows": (y, "size")}).sort_values(y, ascending=False)
+        other_rows = int(grouped.iloc[20:]["rows"].sum()) if len(grouped) > 20 else 0
+        grouped = grouped.head(20)
+        fig = px.bar(grouped, x=x, y=y, color_discrete_sequence=CHART_COLORS,
+                     text=grouped[y].map(lambda v: f"{v:,.2f}"))
+        fig.update_traces(textposition="outside",
+                          hovertemplate="%{x}<br>Mean " + y + ": %{y:,.2f}<br>Rows: %{customdata:,}<extra></extra>",
+                          customdata=grouped[["rows"]].to_numpy())
+        fig.update_xaxes(tickangle=-35, tickformat=None)
+        return _style_figure(fig, f"Mean {y} by {x}", x, f"Mean {y}")
+
+    if chart_type == "Count":
         if not x or x not in frame.columns:
             raise ValueError("Choose a column.")
         labels = display_series(frame, x, ckd_mode)
