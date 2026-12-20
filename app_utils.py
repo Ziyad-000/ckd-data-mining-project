@@ -186,7 +186,11 @@ def sensible_features(frame: pd.DataFrame, target: str | None, ckd_mode: bool = 
         # Skip obvious IDs / free text: almost every row is unique.
         if len(values) > 20 and values.nunique() / len(values) > 0.95:
             continue
-        if column not in numeric_columns(frame) and values.nunique() > 100:
+        if column == "fnlwgt":
+            continue
+        if column.endswith("_num") and column[:-4] in frame.columns:
+            continue
+        if column not in numeric_columns(frame) and values.nunique() > 30:
             continue
         features.append(column)
     return features[:30]

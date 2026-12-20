@@ -33,7 +33,7 @@ if ckd_mode:
 else:
     st.caption(f"Generic training for target **{config['target']}** using {len(config['features'])} selected features.")
 
-st.caption("Retraining here uses simple default hyperparameters for comparison; it does not replace the saved tuned Phase 2 pipeline. Models: Dummy, Logistic Regression, KNN, Decision Tree, Random Forest, Gradient Boosting, and Soft Voting. Soft Voting averages model probabilities; Hard Voting would count class votes.")
+st.caption(("Retraining here uses simple default hyperparameters for comparison; it does not replace the saved tuned Phase 2 pipeline. " if ckd_mode else "Training here uses simple default hyperparameters for comparison. ") + " Models: Dummy, Logistic Regression, KNN, Decision Tree, Random Forest, Gradient Boosting, and Soft Voting. Soft Voting averages model probabilities; Hard Voting would count class votes.")
 if st.button("Train and compare models", type="primary", width="stretch"):
     with st.spinner("Training seven pipelines and cross-validating on training data..."):
         try:
@@ -64,14 +64,16 @@ if result is not None:
     cols = st.columns(5)
     for col, label, key in zip(cols, ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"], ["accuracy", "precision", "recall", "f1", "roc_auc"]):
         col.metric(label, f"{best[key]:.3f}", border=True)
-    st.caption(f"Selected model: **{result['best_name']}**. Recall shows how many real positives were detected; Precision shows how many positive predictions were correct.")
+    pretty_best = {"LogisticRegression": "Logistic Regression", "DecisionTree": "Decision Tree", "RandomForest": "Random Forest", "GradientBoosting": "Gradient Boosting", "SoftVoting": "Soft Voting"}.get(result["best_name"], result["best_name"])
+    st.caption(f"Selected model: **{pretty_best}**. Recall shows how many real positives were detected; Precision shows how many positive predictions were correct.")
 
     tab_roc, tab_cm = st.tabs(["ROC curves", "Confusion matrices"])
     with tab_roc:
         fig = go.Figure()
         for name, curve in result["roc_curves"].items():
             auc = display.loc[display["model"] == name, "roc_auc"].iloc[0]
-            fig.add_trace(go.Scatter(x=curve["fpr"], y=curve["tpr"], mode="lines", name=f"{name} (AUC {auc:.3f})"))
+            pretty_name = {"LogisticRegression": "Logistic Regression", "DecisionTree": "Decision Tree", "RandomForest": "Random Forest", "GradientBoosting": "Gradient Boosting", "SoftVoting": "Soft Voting"}.get(name, name)
+            fig.add_trace(go.Scatter(x=curve["fpr"], y=curve["tpr"], mode="lines", name=f"{pretty_name} (AUC {auc:.3f})"))
         fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="Chance", line={"dash": "dash", "color": "#94A3B8"}))
         fig.update_layout(template="plotly_dark", title="ROC curves on the test set", xaxis_title="False positive rate", yaxis_title="True positive rate", paper_bgcolor="#0B1220", plot_bgcolor="#111C2E", font={"color": "#E5EDF7"})
         st.plotly_chart(fig, width="stretch")
