@@ -1,0 +1,15 @@
+[theme]
+base = "dark"
+primaryColor = "#2DD4BF"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#111C2E"
+textColor = "#E5EDF7"
+borderColor = "#26364D"
+baseRadius = "medium"
+showWidgetBorder = true
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+chartCategoricalColors = ["#2DD4BF", "#60A5FA", "#FBBF24", "#A78BFA", "#FB7185", "#34D399", "#F97316", "#94A3B8"]
+
+[server]
+headless = true
