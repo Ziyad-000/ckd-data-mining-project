@@ -70,7 +70,7 @@ Stage 2 dominates the positive class (1,875 of 2,734), so the binary model mainl
 | BUN | 12.77 | 17.15 | 12.00 | 16.00 |
 | Urine albumin | 11.45 | 66.95 | 8.45 | 11.59 |
 
-Age is the clearest demographic separator (median 65 vs 37). Urine albumin shows why means mislead under skew: means differ dramatically, medians modestly. Strongest Pearson correlations with the target: eGFR −0.687, age 0.537, BUN 0.377, serum creatinine 0.343 — the top correlates are the renal measures a stage is derived from, which is itself the leakage warning. Correlation is association, not causation. The application's Visualisation page additionally offers user-selected histogram/bar/pie/box/scatter/line/count/heatmap charts with interactive filtering on any loaded dataset. (Figures 1–6 in the PDF: missingness, target and stage distributions, age by class, log-scale urine albumin, correlation heatmap.)
+Age is the clearest demographic separator (median 65 vs 37). Urine albumin shows why means mislead under skew: means differ dramatically, medians modestly. Strongest Pearson correlations with the target: eGFR −0.687, age 0.537, BUN 0.377, serum creatinine 0.343 — the top correlates are the renal measures a stage is derived from, which is itself the leakage warning. Correlation is association, not causation. The application's Visualisation page additionally offers user-selected histogram/bar/box/scatter/line/count/correlation-heatmap charts on any loaded dataset, with an optional log scale for highly skewed values. (Figures 1–6 in the PDF: missingness, target and stage distributions, age by class, log-scale urine albumin, correlation heatmap.)
 
 ## 5. Leakage Control and Preprocessing
 
@@ -107,13 +107,13 @@ Streamlit, dark mode, general mode for any CSV/Excel plus a CKD demo with leakag
 | Data Explorer | Upload; columns, types, first/last records, descriptive statistics |
 | Data Cleaning | Missing/duplicates/inconsistencies/types/outliers (IQR, Z-score), previewed before applying, with Reset |
 | EDA | Descriptive statistics, frequencies, group-by, correlations, uni/bivariate analysis |
-| Visualisation | User-chosen columns/charts with interactive filtering (Plotly, dark theme) |
-| Preprocessing | Imputation, label/one-hot encoding, standard/min–max scaling |
-| Machine Learning | Target/feature choice; Dummy, Logistic, KNN, Decision Tree, Random Forest, Gradient Boosting, Soft Voting; best by CV F1; metrics + confusion matrix |
-| Prediction | Manual single-record form or batch upload; class + model probability |
+| Visualisation | User-chosen columns/charts: histogram, bar, box, scatter, line, count, correlation heatmap; optional log scale (Plotly, dark theme) |
+| Preprocessing | Fixed leakage-safe CKD settings; generic target/feature choice, imputation, one-hot encoding, standard/min–max/no scaling, split and random state |
+| Machine Learning | Dummy, Logistic, KNN, Decision Tree, Random Forest, Gradient Boosting, Soft Voting; best by CV F1; CV/test metrics, ROC curves + confusion matrix |
+| Prediction | CKD manual single-record form and batch upload; session-model batch upload; class + model probability |
 | Export | Cleaned data (CSV/Excel), results, charts, trained model |
 
-Prediction rejects prohibited CKD columns and sends only the 13 approved features through the saved pipeline, so training-time preprocessing applies identically to new data; probabilities are labelled model probabilities, not medical certainty. Logic is modular (`app_utils.py`, `app_pages/`), reproducible (fixed random states), with explicit error handling and a 30-test automated suite. (Figures 10–11 in the PDF: Dashboard and Data Explorer screenshots.)
+CKD batch prediction ignores prohibited leakage columns with a warning and sends only the 13 approved features through the saved pipeline, so training-time preprocessing applies identically to new data; probabilities are labelled model probabilities, not medical certainty. Logic is modular (`app_utils.py`, `app_pages/`), reproducible (fixed random states), with explicit error handling and a 30-test automated suite. (Figures 10–11 in the PDF: Dashboard and Data Explorer screenshots.)
 
 ## 8. Testing on a New Dataset
 
