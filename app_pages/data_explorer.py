@@ -18,7 +18,7 @@ with st.expander("Load or replace dataset", expanded=frame is None):
         if st.button("Load CKD example", type="primary", width="stretch"):
             frame = pd.read_csv(ROOT / "outputs" / "stage1_qa_followup" / "CKD_Cleaned_Stage1.csv")
             set_loaded_dataset(st.session_state, frame, CKD_SOURCE_NAME)
-            st.session_state.pending_toast = "Prepared CKD example loaded: 6,326 known-stage rows (Unknown removed in Phase 1). Target and the 13 model features are fixed."
+            st.session_state.pending_toast = "Prepared CKD loaded: 6,326 known-stage rows."
             st.rerun()
     with c2:
         if st.button("Load Adult test dataset", width="stretch"):
