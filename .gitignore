@@ -2,9 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-outputs/
 presentation/pdf_rendered/
 presentation/pdf_slide_views/
 *.joblib
-test_datasets/adult.data
-test_datasets/adult.test

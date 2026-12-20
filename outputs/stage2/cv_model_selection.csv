@@ -1,0 +1,7 @@
+model,cv_f1,cv_recall,best_params
+Dummy,0.000000,0.000000,{}
+LogisticRegression,0.723878,0.733889,"{""classifier__C"": 0.25}"
+KNN,0.686012,0.685406,"{""classifier__n_neighbors"": 11}"
+DecisionTree,0.732324,0.787374,"{""classifier__max_depth"": 4}"
+RandomForest,0.722079,0.743022,"{""classifier__max_depth"": 8}"
+GradientBoosting,0.719382,0.717435,"{""classifier__n_estimators"": 60}"

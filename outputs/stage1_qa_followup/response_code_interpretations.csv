@@ -1,0 +1,30 @@
+column,code,documented_meaning,count_source_before_unknown_exclusion,count_known_stage_before_code_conversion,count_cleaned_after_code_conversion,converted_to_missing,official_codebook
+diabetes_diagnosed,1,Yes,1081,766,766,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_diagnosed,2,No,10371,5356,5356,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_diagnosed,3,Borderline,284,203,203,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_diagnosed,7,Refused,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_diagnosed,9,Don't know,4,1,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+insulin_use,1,Yes,344,244,244,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+insulin_use,2,No,737,522,522,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+insulin_use,7,Refused,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+insulin_use,9,Don't know,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_pills,1,Yes,885,638,638,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_pills,2,No,1389,1002,1002,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_pills,7,Refused,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+diabetes_pills,9,Don't know,7,4,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DIQ_L.htm
+ever_smoked,1,Yes,3243,2237,2237,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+ever_smoked,2,No,4878,3412,3412,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+ever_smoked,7,Refused,7,3,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+ever_smoked,9,Don't know,7,4,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+current_smoker,1,Every day,952,639,639,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+current_smoker,2,Some days,238,155,155,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+current_smoker,3,Not at all,2053,1443,1443,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+current_smoker,7,Refused,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+current_smoker,9,Don't know,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm
+education_level,1,Less than 9th grade,373,253,253,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm
+education_level,2,9th–11th grade (including 12th without diploma),666,413,413,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm
+education_level,3,High-school graduate/GED,1749,1120,1120,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm
+education_level,4,Some college or associate degree,2370,1663,1663,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm
+education_level,5,College graduate or above,2625,1992,1992,False,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm
+education_level,7,Refused,0,0,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm
+education_level,9,Don't know,11,2,0,True,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm

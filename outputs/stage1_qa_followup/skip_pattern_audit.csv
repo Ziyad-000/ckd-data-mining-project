@@ -1,0 +1,41 @@
+variable,status,count,total_rows,percent
+diabetes_diagnosed,Eligibility unknown (age missing),0,6326,0.0
+diabetes_diagnosed,Not applicable by documented age rule (<1),0,6326,0.0
+diabetes_diagnosed,Unexpected response below documented age,0,6326,0.0
+diabetes_diagnosed,Missing response among age-eligible (>=1),1,6326,0.0158
+diabetes_diagnosed,Answered among age-eligible (>=1),6325,6326,99.9842
+ever_smoked,Eligibility unknown (age missing),0,6326,0.0
+ever_smoked,Not applicable by documented age rule (<18),668,6326,10.5596
+ever_smoked,Unexpected response below documented age,0,6326,0.0
+ever_smoked,Missing response among age-eligible (>=18),9,6326,0.1423
+ever_smoked,Answered among age-eligible (>=18),5649,6326,89.2981
+insulin_use,Eligibility unknown (age missing),0,6326,0.0
+insulin_use,Not applicable by documented age rule (<1),0,6326,0.0
+insulin_use,Unexpected response below documented age,0,6326,0.0
+insulin_use,Eligibility unknown (diagnosis missing),1,6326,0.0158
+insulin_use,Eligibility unknown (unrecognized diagnosis code),0,6326,0.0
+insulin_use,Not asked by documented skip pattern (diagnosis is No/Borderline),5559,6326,87.8754
+insulin_use,Response observed despite documented skip pattern,0,6326,0.0
+insulin_use,Missing response among diagnosed-Yes eligible group,0,6326,0.0
+insulin_use,Answered among diagnosed-Yes eligible group,766,6326,12.1088
+current_smoker,Eligibility unknown (age missing),0,6326,0.0
+current_smoker,Not applicable by documented age rule (<18),668,6326,10.5596
+current_smoker,Unexpected response below documented age,0,6326,0.0
+current_smoker,Eligibility unknown (ever_smoked missing),9,6326,0.1423
+current_smoker,Eligibility unknown (unrecognized ever_smoked code),0,6326,0.0
+current_smoker,Not asked by documented skip pattern (ever_smoked = No),3412,6326,53.9361
+current_smoker,Response observed despite documented skip pattern,0,6326,0.0
+current_smoker,Missing response among ever-smoked eligible group,0,6326,0.0
+current_smoker,Answered among ever-smoked eligible group,2237,6326,35.362
+education_level,Eligibility unknown (age missing),0,6326,0.0
+education_level,Not applicable by codebook age rule (<20),883,6326,13.9583
+education_level,Response observed below codebook age rule,0,6326,0.0
+education_level,Missing response among age-eligible adults (>=20),2,6326,0.0316
+education_level,Answered among age-eligible adults (>=20),5441,6326,86.0101
+diabetes_pills,Eligibility unknown (age missing),0,6326,0.0
+diabetes_pills,Not applicable by documented age rule (<1),0,6326,0.0
+diabetes_pills,Unexpected response below documented age,0,6326,0.0
+diabetes_pills,Missing response among known eligible (Yes/Borderline),4,6326,0.0632
+diabetes_pills,Answered among known eligible (Yes/Borderline),965,6326,15.2545
+diabetes_pills,Eligibility unknown (prediabetes/diagnosis condition not established),4682,6326,74.012
+diabetes_pills,Response observed while eligibility is unknown,675,6326,10.6702

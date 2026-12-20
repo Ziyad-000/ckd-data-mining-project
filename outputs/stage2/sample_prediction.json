@@ -1,0 +1,7 @@
+{
+  "interpretation": "Dataset label prediction, not a medical diagnosis.",
+  "predicted_ckd_present": 0,
+  "probability_class_1": 0.5,
+  "reload_prediction_match": true,
+  "sample_source": "first row of the fixed test set; identifier omitted"
+}

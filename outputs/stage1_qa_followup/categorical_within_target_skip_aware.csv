@@ -1,0 +1,76 @@
+column,ckd_present,category,count,target_group_n,within_target_percent
+gender,0,Female,1957,3592,54.4822
+gender,0,Male,1635,3592,45.5178
+gender,1,Female,1471,2734,53.804
+gender,1,Male,1263,2734,46.196
+ethnicity,0,Mexican American,388,3592,10.8018
+ethnicity,0,Non-Hispanic Asian,255,3592,7.0991
+ethnicity,0,Non-Hispanic Black,377,3592,10.4955
+ethnicity,0,Non-Hispanic White,1862,3592,51.8374
+ethnicity,0,Other Hispanic,468,3592,13.029
+ethnicity,0,Other/Multiracial,242,3592,6.7372
+ethnicity,1,Mexican American,118,2734,4.316
+ethnicity,1,Non-Hispanic Asian,94,2734,3.4382
+ethnicity,1,Non-Hispanic Black,377,2734,13.7893
+ethnicity,1,Non-Hispanic White,1741,2734,63.6796
+ethnicity,1,Other Hispanic,235,2734,8.5955
+ethnicity,1,Other/Multiracial,169,2734,6.1814
+education_level,0,9th–11th grade (including 12th without diploma),179,3592,4.9833
+education_level,0,College graduate or above,1067,3592,29.7049
+education_level,0,High-school graduate/GED,563,3592,15.6737
+education_level,0,Less than 9th grade,127,3592,3.5356
+education_level,0,Missing response among eligible adults,1,3592,0.0278
+education_level,0,Not applicable (under age 20),767,3592,21.353
+education_level,0,Some college or associate degree,888,3592,24.7216
+education_level,1,9th–11th grade (including 12th without diploma),234,2734,8.5589
+education_level,1,College graduate or above,925,2734,33.8332
+education_level,1,High-school graduate/GED,557,2734,20.3731
+education_level,1,Less than 9th grade,126,2734,4.6086
+education_level,1,Missing response among eligible adults,1,2734,0.0366
+education_level,1,Not applicable (under age 20),116,2734,4.2429
+education_level,1,Some college or associate degree,775,2734,28.3467
+diabetes_diagnosed,0,Borderline,99,3592,2.7561
+diabetes_diagnosed,0,Missing response among age-eligible,1,3592,0.0278
+diabetes_diagnosed,0,No,3228,3592,89.8664
+diabetes_diagnosed,0,Yes,264,3592,7.3497
+diabetes_diagnosed,1,Borderline,104,2734,3.804
+diabetes_diagnosed,1,No,2128,2734,77.8347
+diabetes_diagnosed,1,Yes,502,2734,18.3614
+insulin_use,0,Eligibility unclear (diagnosis missing),1,3592,0.0278
+insulin_use,0,No,196,3592,5.4566
+insulin_use,0,Not asked (diagnosis was not Yes),3327,3592,92.6225
+insulin_use,0,Yes,68,3592,1.8931
+insulin_use,1,No,326,2734,11.9239
+insulin_use,1,Not asked (diagnosis was not Yes),2232,2734,81.6386
+insulin_use,1,Yes,176,2734,6.4375
+diabetes_pills,0,Missing / eligibility unresolved (prediabetes absent),2903,3592,80.8185
+diabetes_pills,0,No,157,3592,4.3708
+diabetes_pills,0,Observed response; eligibility unresolved (prediabetes absent): No,304,3592,8.4633
+diabetes_pills,0,Observed response; eligibility unresolved (prediabetes absent): Yes,22,3592,0.6125
+diabetes_pills,0,Yes,206,3592,5.735
+diabetes_pills,1,Missing / eligibility unresolved (prediabetes absent),1779,2734,65.0695
+diabetes_pills,1,Missing response among known eligible group,4,2734,0.1463
+diabetes_pills,1,No,212,2734,7.7542
+diabetes_pills,1,Observed response; eligibility unresolved (prediabetes absent): No,329,2734,12.0337
+diabetes_pills,1,Observed response; eligibility unresolved (prediabetes absent): Yes,20,2734,0.7315
+diabetes_pills,1,Yes,390,2734,14.2648
+ever_smoked,0,Missing response among eligible adults,8,3592,0.2227
+ever_smoked,0,No,1953,3592,54.3708
+ever_smoked,0,Not applicable (under age 18),581,3592,16.1748
+ever_smoked,0,Yes,1050,3592,29.2316
+ever_smoked,1,Missing response among eligible adults,1,2734,0.0366
+ever_smoked,1,No,1459,2734,53.365
+ever_smoked,1,Not applicable (under age 18),87,2734,3.1822
+ever_smoked,1,Yes,1187,2734,43.4162
+current_smoker,0,Eligibility unclear (ever_smoked missing),8,3592,0.2227
+current_smoker,0,Every day,357,3592,9.9388
+current_smoker,0,Not applicable (under age 18),581,3592,16.1748
+current_smoker,0,Not asked by smoking skip pattern,1953,3592,54.3708
+current_smoker,0,Not at all,605,3592,16.843
+current_smoker,0,Some days,88,3592,2.4499
+current_smoker,1,Eligibility unclear (ever_smoked missing),1,2734,0.0366
+current_smoker,1,Every day,282,2734,10.3146
+current_smoker,1,Not applicable (under age 18),87,2734,3.1822
+current_smoker,1,Not asked by smoking skip pattern,1459,2734,53.365
+current_smoker,1,Not at all,838,2734,30.6511
+current_smoker,1,Some days,67,2734,2.4506

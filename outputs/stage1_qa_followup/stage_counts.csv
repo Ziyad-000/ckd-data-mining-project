@@ -1,0 +1,8 @@
+ckd_stage,count,percent_of_cleaned
+No CKD,3592,56.7815
+Stage 1 (Kidney Damage),382,6.0386
+Stage 2 (Mildly Decreased),1875,29.6396
+Stage 3a (Mild-Moderate),341,5.3905
+Stage 3b (Moderate-Severe),97,1.5334
+Stage 4 (Severely Decreased),28,0.4426
+Stage 5 (Kidney Failure),11,0.1739

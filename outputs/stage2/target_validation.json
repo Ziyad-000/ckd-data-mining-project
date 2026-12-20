@@ -1,0 +1,11 @@
+{
+  "interpretation": "Dataset classification only. The original derivation of ckd_stage is undocumented; this is not a validated medical diagnosis.",
+  "mapping": "No CKD -> 0; Stage 1 through Stage 5 -> 1; Unknown excluded",
+  "mapping_mismatches": 0,
+  "rows": 6326,
+  "target_counts": {
+    "0": 3592,
+    "1": 2734
+  },
+  "unknown_or_unmapped_stages": 0
+}

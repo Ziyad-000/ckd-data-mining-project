@@ -1,0 +1,37 @@
+response_variable,condition_response,item_response,count
+insulin_use,Borderline,Missing / skip (see skip-pattern audit),203
+insulin_use,Borderline,No,0
+insulin_use,Borderline,Yes,0
+insulin_use,Missing / skip (see skip-pattern audit),Missing / skip (see skip-pattern audit),1
+insulin_use,Missing / skip (see skip-pattern audit),No,0
+insulin_use,Missing / skip (see skip-pattern audit),Yes,0
+insulin_use,No,Missing / skip (see skip-pattern audit),5356
+insulin_use,No,No,0
+insulin_use,No,Yes,0
+insulin_use,Yes,Missing / skip (see skip-pattern audit),0
+insulin_use,Yes,No,522
+insulin_use,Yes,Yes,244
+diabetes_pills,Borderline,Missing / skip (see skip-pattern audit),1
+diabetes_pills,Borderline,No,162
+diabetes_pills,Borderline,Yes,40
+diabetes_pills,Missing / skip (see skip-pattern audit),Missing / skip (see skip-pattern audit),1
+diabetes_pills,Missing / skip (see skip-pattern audit),No,0
+diabetes_pills,Missing / skip (see skip-pattern audit),Yes,0
+diabetes_pills,No,Missing / skip (see skip-pattern audit),4681
+diabetes_pills,No,No,633
+diabetes_pills,No,Yes,42
+diabetes_pills,Yes,Missing / skip (see skip-pattern audit),3
+diabetes_pills,Yes,No,207
+diabetes_pills,Yes,Yes,556
+current_smoker,Missing / skip (see skip-pattern audit),Every day,0
+current_smoker,Missing / skip (see skip-pattern audit),Missing / skip (see skip-pattern audit),677
+current_smoker,Missing / skip (see skip-pattern audit),Not at all,0
+current_smoker,Missing / skip (see skip-pattern audit),Some days,0
+current_smoker,No,Every day,0
+current_smoker,No,Missing / skip (see skip-pattern audit),3412
+current_smoker,No,Not at all,0
+current_smoker,No,Some days,0
+current_smoker,Yes,Every day,639
+current_smoker,Yes,Missing / skip (see skip-pattern audit),0
+current_smoker,Yes,Not at all,1443
+current_smoker,Yes,Some days,155

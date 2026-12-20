@@ -1,0 +1,45 @@
+{
+  "class_imbalance_strategy": "No SMOTE; target ratio is moderately balanced.",
+  "feature_columns": [
+    "age",
+    "poverty_income_ratio",
+    "bmi",
+    "bp_systolic",
+    "bp_diastolic",
+    "gender",
+    "ethnicity",
+    "education_level",
+    "diabetes_diagnosed",
+    "insulin_use",
+    "diabetes_pills",
+    "ever_smoked",
+    "current_smoker"
+  ],
+  "prohibited_features_checked": [
+    "albumin_creatinine_ratio",
+    "albumin_serum",
+    "bicarbonate",
+    "calcium",
+    "ckd_present",
+    "ckd_stage",
+    "egfr",
+    "participant_id",
+    "phosphorus",
+    "serum_creatinine",
+    "uric_acid",
+    "urine_albumin",
+    "urine_creatinine"
+  ],
+  "seed": 42,
+  "test_rows": 1266,
+  "test_size": 0.2,
+  "test_target_counts": {
+    "0": 719,
+    "1": 547
+  },
+  "train_rows": 5060,
+  "train_target_counts": {
+    "0": 2873,
+    "1": 2187
+  }
+}

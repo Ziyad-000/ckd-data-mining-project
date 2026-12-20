@@ -1,0 +1,7 @@
+column,rows,missing_count,available_count,missing_percent
+age,5607,0,5607,0.0
+serum_creatinine,5607,5607,0,100.0
+egfr,5607,5607,0,100.0
+urine_albumin,5607,3656,1951,65.2
+urine_creatinine,5607,3656,1951,65.2
+albumin_creatinine_ratio,5607,3656,1951,65.2

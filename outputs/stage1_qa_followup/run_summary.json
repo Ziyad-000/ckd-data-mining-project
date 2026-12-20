@@ -1,0 +1,61 @@
+{
+  "source_rows": 11933,
+  "exact_duplicates_removed": 0,
+  "rows_after_exact_duplicate_check": 11933,
+  "duplicate_participant_ids": 0,
+  "unknown_stage_rows_excluded": 5607,
+  "unknown_rows_with_source_target_1": 5607,
+  "known_stage_target_mismatches": 0,
+  "cleaned_rows": 6326,
+  "source_columns": 29,
+  "cleaned_columns": 29,
+  "source_sha256": "2fd5fb14eb7da5fe0e6e307ca5a8ca71ea3a966188329593acb4d9e18c8c6fb9",
+  "target_counts": {
+    "0": 3592,
+    "1": 2734
+  },
+  "target_percent": {
+    "0": 56.7815,
+    "1": 43.2185
+  },
+  "source_total_missing_cells": 114393,
+  "cleaned_total_missing_cells": 17686,
+  "skip_pattern_partition_rows": {
+    "current_smoker": 6326,
+    "diabetes_diagnosed": 6326,
+    "diabetes_pills": 6326,
+    "education_level": 6326,
+    "ever_smoked": 6326,
+    "insulin_use": 6326
+  },
+  "crosswalk_status_counts": {
+    "candidate": 16,
+    "supported_by_labels_and_counts": 8,
+    "unconfirmed_aggregate": 2,
+    "unconfirmed_derived": 2,
+    "provisional_project_target": 1
+  },
+  "refused_dont_know_converted_source": {
+    "diabetes_diagnosed": 4,
+    "insulin_use": 0,
+    "diabetes_pills": 7,
+    "ever_smoked": 14,
+    "current_smoker": 0,
+    "education_level": 11
+  },
+  "charts_generated": [
+    "age_distribution.png",
+    "age_vs_target.png",
+    "bmi_distribution.png",
+    "bmi_vs_target.png",
+    "bun_distribution.png",
+    "bun_vs_target.png",
+    "correlation_heatmap.png",
+    "missingness_top15.png",
+    "stage_distribution.png",
+    "target_distribution.png",
+    "urine_albumin_distribution.png",
+    "urine_albumin_log1p.png",
+    "urine_albumin_vs_target.png"
+  ]
+}

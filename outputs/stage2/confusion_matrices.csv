@@ -1,0 +1,7 @@
+model,tn,fp,fn,tp
+Dummy,719,0,547,0
+LogisticRegression,555,164,151,396
+KNN,542,177,170,377
+DecisionTree,521,198,124,423
+RandomForest,541,178,142,405
+GradientBoosting,564,155,166,381

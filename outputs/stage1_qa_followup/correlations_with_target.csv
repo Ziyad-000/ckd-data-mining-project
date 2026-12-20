@@ -1,0 +1,19 @@
+column,pearson_with_ckd_present,n_non_missing,interpretation_note,abs_correlation
+egfr,-0.6874085251149107,6326,Exploratory association only; not causal or model performance.,0.6874085251149107
+age,0.5372992211202331,6326,Exploratory association only; not causal or model performance.,0.5372992211202331
+blood_urea_nitrogen,0.37724097079195656,6323,Exploratory association only; not causal or model performance.,0.37724097079195656
+serum_creatinine,0.3429468029015295,6326,Exploratory association only; not causal or model performance.,0.3429468029015295
+bp_systolic,0.2820762813365286,6133,Exploratory association only; not causal or model performance.,0.2820762813365286
+uric_acid,0.1627682476177172,6326,Exploratory association only; not causal or model performance.,0.1627682476177172
+urine_albumin,0.14850008139197357,6202,Exploratory association only; not causal or model performance.,0.14850008139197357
+albumin_serum,-0.1456001095013764,6326,Exploratory association only; not causal or model performance.,0.1456001095013764
+bp_diastolic,0.11049391927630516,6133,Exploratory association only; not causal or model performance.,0.11049391927630516
+albumin_creatinine_ratio,0.10522783150542486,6202,Exploratory association only; not causal or model performance.,0.10522783150542486
+phosphorus,-0.09685540187509488,6307,Exploratory association only; not causal or model performance.,0.09685540187509488
+bicarbonate,0.08569602039837991,6323,Exploratory association only; not causal or model performance.,0.08569602039837991
+bmi,0.0771832046806012,6245,Exploratory association only; not causal or model performance.,0.0771832046806012
+weight_kg,0.05536099203871003,6259,Exploratory association only; not causal or model performance.,0.05536099203871003
+poverty_income_ratio,0.04727585522184283,5533,Exploratory association only; not causal or model performance.,0.04727585522184283
+height_cm,-0.03250749051914785,6265,Exploratory association only; not causal or model performance.,0.03250749051914785
+urine_creatinine,-0.026838404935140215,6203,Exploratory association only; not causal or model performance.,0.026838404935140215
+calcium,0.026185500033152245,6322,Exploratory association only; not causal or model performance.,0.026185500033152245

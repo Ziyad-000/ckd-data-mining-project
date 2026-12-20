@@ -1,0 +1,14 @@
+feature,mean_f1_decrease,std_f1_decrease
+age,0.258740,0.013118
+ethnicity,0.016417,0.007152
+poverty_income_ratio,0.000000,0.000000
+gender,0.000000,0.000000
+education_level,0.000000,0.000000
+insulin_use,0.000000,0.000000
+diabetes_pills,0.000000,0.000000
+ever_smoked,0.000000,0.000000
+diabetes_diagnosed,0.000000,0.000000
+current_smoker,0.000000,0.000000
+bp_systolic,-0.000223,0.001317
+bmi,-0.000248,0.000304
+bp_diastolic,-0.000685,0.001086

@@ -1,0 +1,9 @@
+ckd_stage,0,1
+No CKD,3592,0
+Stage 1 (Kidney Damage),0,382
+Stage 2 (Mildly Decreased),0,1875
+Stage 3a (Mild-Moderate),0,341
+Stage 3b (Moderate-Severe),0,97
+Stage 4 (Severely Decreased),0,28
+Stage 5 (Kidney Failure),0,11
+Unknown,0,5607
