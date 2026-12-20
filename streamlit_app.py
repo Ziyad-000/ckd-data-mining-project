@@ -9,7 +9,13 @@ st.set_page_config(page_title="Data Mining Project", page_icon=":material/analyt
 st.markdown(
     """
     <style>
-    [data-testid="stToastContainer"] { top: 1rem; right: 1rem; }
+    [data-testid="stToastContainer"] {
+        top: 1rem;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        align-items: center;
+    }
     [data-testid="stToast"] {
         border-radius: 16px;
         border: 1px solid rgba(45, 212, 191, 0.55);
