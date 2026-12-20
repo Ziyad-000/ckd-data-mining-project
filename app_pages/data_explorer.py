@@ -18,12 +18,14 @@ with st.expander("Load or replace dataset", expanded=frame is None):
         if st.button("Load CKD example", type="primary", width="stretch"):
             frame = pd.read_csv(ROOT / "outputs" / "stage1_qa_followup" / "CKD_Cleaned_Stage1.csv")
             set_loaded_dataset(st.session_state, frame, CKD_SOURCE_NAME)
-            st.success("CKD example loaded: 6,326 rows. Target and the 13 model features are already fixed.")
+            st.session_state.pending_toast = "CKD example loaded: 6,326 rows. Target and the 13 model features are already fixed."
+            st.rerun()
     with c2:
         if st.button("Load Adult test dataset", width="stretch"):
             frame = pd.read_csv(ROOT / "test_datasets" / "adult.csv")
             set_loaded_dataset(st.session_state, frame, "UCI Adult test dataset")
-            st.success(f"Adult loaded: {len(frame):,} rows. Suggested target: income.")
+            st.session_state.pending_toast = f"Adult loaded: {len(frame):,} rows. Suggested target: income."
+            st.rerun()
 
     uploaded = st.file_uploader("Or upload your own CSV or Excel file", type=["csv", "xlsx", "xls"], key="data_upload")
     if uploaded is not None:
@@ -33,7 +35,8 @@ with st.expander("Load or replace dataset", expanded=frame is None):
                 frame = read_uploaded(uploaded)
                 set_loaded_dataset(st.session_state, frame, uploaded.name)
                 st.session_state.upload_signature = signature
-                st.success(f"Loaded {len(frame):,} rows and {len(frame.columns)} columns from {uploaded.name}.")
+                st.session_state.pending_toast = f"Loaded {len(frame):,} rows and {len(frame.columns)} columns from {uploaded.name}."
+                st.rerun()
             except Exception as error:
                 st.error(f"Could not read the file: {error}")
 

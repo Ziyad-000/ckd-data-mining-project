@@ -20,7 +20,7 @@ if not config or not config.get("target") or not config.get("features"):
 
 ckd_mode = is_ckd_example(st.session_state.get("data_source_name"))
 if ckd_mode:
-    st.success("CKD setup is fixed: target ckd_present, 13 approved features, no leakage columns.")
+    st.caption("✓ CKD setup is fixed: target ckd_present, 13 approved features, no leakage columns.")
     saved_path = ROOT / "outputs" / "stage2" / "test_metrics.csv"
     if saved_path.exists():
         st.subheader("Saved project result (Phase 2)")
@@ -46,7 +46,7 @@ if st.button("Train and compare models", type="primary", width="stretch"):
             st.session_state.training_metrics = result
             st.session_state.trained_model = result["best_pipeline"]
             pretty_best = {'LogisticRegression': 'Logistic Regression', 'DecisionTree': 'Decision Tree', 'RandomForest': 'Random Forest', 'GradientBoosting': 'Gradient Boosting', 'SoftVoting': 'Soft Voting'}.get(result['best_name'], result['best_name'])
-            st.success(f"Done. Selected by cross-validation: {pretty_best} ({result['train_rows']:,} train / {result['test_rows']:,} test rows).")
+            st.toast(f"Done. Selected by cross-validation: {pretty_best} ({result['train_rows']:,} train / {result['test_rows']:,} test rows).", icon=":material/check_circle:")
         except Exception as error:
             st.error(f"Training could not finish: {error}")
 

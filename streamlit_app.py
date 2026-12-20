@@ -6,6 +6,21 @@ from app_utils import CKD_SOURCE_NAME
 
 
 st.set_page_config(page_title="Data Mining Project", page_icon=":material/analytics:", layout="wide")
+st.markdown(
+    """
+    <style>
+    [data-testid="stToastContainer"] { top: 1rem; right: 1rem; }
+    [data-testid="stToast"] {
+        border-radius: 16px;
+        border: 1px solid rgba(45, 212, 191, 0.55);
+        background: rgba(13, 27, 42, 0.96);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        padding: 0.35rem 0.6rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 for key, value in {
     "current_frame": None,
     "original_frame": None,
@@ -16,6 +31,7 @@ for key, value in {
     "last_chart_html": None,
     "cleaning_audit": None,
     "upload_signature": None,
+    "pending_toast": None,
 }.items():
     st.session_state.setdefault(key, value)
 
@@ -51,4 +67,7 @@ page = st.navigation(
     },
     position="sidebar",
 )
+pending_toast = st.session_state.pop("pending_toast", None)
+if pending_toast:
+    st.toast(pending_toast, icon=":material/check_circle:")
 page.run()

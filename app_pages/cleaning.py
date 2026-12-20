@@ -30,7 +30,7 @@ with tab_duplicates:
     if count:
         st.dataframe(frame[frame.duplicated()].head(100), hide_index=True, width="stretch")
     else:
-        st.success("No complete duplicate rows.")
+        st.caption("✓ No complete duplicate rows.")
 with tab_outliers:
     numeric = analysis_numeric_columns(frame, ckd_mode)
     if numeric:
@@ -78,7 +78,7 @@ with c_apply:
         st.session_state.cleaning_audit = audit
         st.session_state.trained_model = None
         st.session_state.training_metrics = None
-        st.success("Cleaning applied. Previous training results were cleared because the data changed.")
+        st.session_state.pending_toast = "Cleaning applied. Previous training results were cleared because the data changed."
         st.rerun()
 with c_reset:
     if st.button("Restore original dataset", width="stretch"):
@@ -87,5 +87,5 @@ with c_reset:
             st.session_state.trained_model = None
             st.session_state.training_metrics = None
             st.session_state.cleaning_audit = None
-            st.success("Original dataset restored.")
+            st.session_state.pending_toast = "Original dataset restored."
             st.rerun()

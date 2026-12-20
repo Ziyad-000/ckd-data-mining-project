@@ -16,7 +16,7 @@ ckd_mode = is_ckd_example(source)
 config = st.session_state.get("preprocessing_config") or default_preprocessing_config(frame, source)
 
 if ckd_mode:
-    st.success("CKD example setup is fixed. You do not need to choose the target or features.")
+    st.caption("✓ CKD example setup is fixed. You do not need to choose the target or features.")
     target, features = CKD_TARGET, [c for c in CKD_FEATURES if c in frame.columns]
     c1, c2 = st.columns(2)
     c1.metric("Target", "ckd_present", border=True)
@@ -76,7 +76,7 @@ if target in frame.columns:
     if y is None:
         st.error(message)
     else:
-        st.success(message)
+        st.caption(f"✓ {message}")
         counts = y.value_counts().sort_index()
         st.caption(f"Class counts: 0 = {counts.get(0, 0):,} rows, 1 = {counts.get(1, 0):,} rows. Stratified split keeps these proportions similar in train and test.")
 

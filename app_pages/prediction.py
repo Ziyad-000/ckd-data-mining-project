@@ -109,7 +109,7 @@ else:
         st.warning("Train a model in Machine Learning first. The selected model will appear here automatically.")
     else:
         features = result["features"]
-        st.success(f"Selected session model: {result['best_name']} · target: {result['target']}")
+        st.caption(f"✓ Selected session model: {result['best_name']} · target: {result['target']}")
         st.caption("Upload a CSV containing these feature columns: " + ", ".join(features))
         uploaded = st.file_uploader("Upload session-model batch CSV", type=["csv"], key="session_prediction_upload")
         if uploaded is not None:
