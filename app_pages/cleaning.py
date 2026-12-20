@@ -42,13 +42,19 @@ with tab_outliers:
         c2.metric("Lower bound", format_number(lower), border=True)
         c3.metric("Upper bound", format_number(upper), border=True)
         st.caption("IQR only flags values for inspection. Medical outliers can be real severe cases, so they are not deleted.")
+        if upper == lower:
+            st.caption("IQR is zero here (most values are identical), so every different value is flagged. Treat this count with caution.")
     else:
         st.caption("No numeric columns are available.")
 
 st.subheader("Cleaning choices")
 drop_duplicates = st.checkbox("Delete complete duplicate rows", value=False)
 drop_rule = st.segmented_control("Columns with many missing values", ["Keep all", "Drop above threshold"], default="Keep all")
-threshold = st.slider("Drop columns missing more than (%)", 10, 100, 50) if drop_rule == "Drop above threshold" else None
+threshold = st.slider("Drop columns missing more than (%)", 0, 100, 50) if drop_rule == "Drop above threshold" else None
+if threshold is not None:
+    max_missing = float(frame.isna().mean().max() * 100)
+    st.caption(f"Highest missing share in any column: {max_missing:.1f}%. "
+               + ("CKD target and approved features are protected, so they stay even above the threshold." if ckd_mode else "Columns above the threshold will be dropped in the preview."))
 c1, c2 = st.columns(2)
 with c1:
     numeric_method = st.segmented_control("Numeric missing values", ["Leave for Pipeline", "Median", "Mean"], default="Leave for Pipeline")
@@ -61,7 +67,7 @@ preview, audit = apply_cleaning(
     frame, drop_duplicates=drop_duplicates, drop_high_missing_columns=threshold,
     numeric_method=None if numeric_method == "Leave for Pipeline" else numeric_method.lower(),
     categorical_method=None if categorical_method == "Leave for Pipeline" else categorical_method.lower(),
-    protected_columns=protected,
+    protected_columns=protected, ckd_mode=ckd_mode,
 )
 p1, p2, p3 = st.columns(3)
 p1.metric("Rows after preview", f"{audit['after']['rows']:,}", border=True)

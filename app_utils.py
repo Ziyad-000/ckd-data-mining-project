@@ -265,6 +265,7 @@ def apply_cleaning(
     numeric_method: str | None,
     categorical_method: str | None,
     protected_columns: set[str] | None = None,
+    ckd_mode: bool = False,
 ) -> tuple[pd.DataFrame, dict]:
     cleaned = frame.copy()
     before = {"rows": len(cleaned), "missing_cells": int(cleaned.isna().sum().sum())}
@@ -277,8 +278,8 @@ def apply_cleaning(
         keep = [c for c in cleaned.columns if cleaned[c].isna().mean() <= threshold or c in protected]
         cleaned = cleaned[keep]
 
-    numeric = numeric_columns(cleaned)
-    categorical = categorical_columns(cleaned)
+    numeric = analysis_numeric_columns(cleaned, ckd_mode)
+    categorical = analysis_categorical_columns(cleaned, ckd_mode)
     if numeric_method == "median":
         cleaned[numeric] = cleaned[numeric].apply(
             lambda series: series.fillna(series.median())
