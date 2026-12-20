@@ -7,7 +7,7 @@ from app_utils import CKD_SOURCE_NAME, analysis_numeric_columns, is_ckd_example,
 
 ROOT = Path(__file__).resolve().parents[1]
 st.title("Data Explorer")
-st.caption("Inspect the dataset exactly as loaded, before cleaning or any other operation.")
+st.caption("Inspect the current dataset before any further operation in the app.")
 
 frame = st.session_state.get("current_frame")
 with st.expander("Load or replace dataset", expanded=frame is None):
@@ -18,7 +18,7 @@ with st.expander("Load or replace dataset", expanded=frame is None):
         if st.button("Load CKD example", type="primary", width="stretch"):
             frame = pd.read_csv(ROOT / "outputs" / "stage1_qa_followup" / "CKD_Cleaned_Stage1.csv")
             set_loaded_dataset(st.session_state, frame, CKD_SOURCE_NAME)
-            st.session_state.pending_toast = "CKD example loaded: 6,326 rows. Target and the 13 model features are already fixed."
+            st.session_state.pending_toast = "Prepared CKD example loaded: 6,326 known-stage rows (Unknown removed in Phase 1). Target and the 13 model features are fixed."
             st.rerun()
     with c2:
         if st.button("Load Adult test dataset", width="stretch"):
@@ -42,8 +42,14 @@ with st.expander("Load or replace dataset", expanded=frame is None):
 
 frame = st.session_state.get("current_frame")
 if frame is not None:
-    st.caption(f"Current source: **{st.session_state.get('data_source_name', 'Uploaded data')}** · "
-               f"{len(frame):,} rows × {len(frame.columns)} columns · shown as loaded, before cleaning")
+    if is_ckd_example(st.session_state.get("data_source_name")):
+        st.caption(f"Current source: **{st.session_state.get('data_source_name')}** · "
+                   f"{len(frame):,} rows × {len(frame.columns)} columns · prepared known-stage example: "
+                   "the original 11,933 rows had 5,607 Unknown-stage records removed in Phase 1, "
+                   "so this is not the raw file")
+    else:
+        st.caption(f"Current source: **{st.session_state.get('data_source_name', 'Uploaded data')}** · "
+                   f"{len(frame):,} rows × {len(frame.columns)} columns · shown as loaded, before cleaning in the app")
     tab_first, tab_last, tab_types = st.tabs(["First rows", "Last rows", "Columns & statistics"])
     with tab_first:
         st.dataframe(frame.head(100), hide_index=True, height=330, width="stretch")
