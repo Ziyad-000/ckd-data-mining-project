@@ -71,21 +71,36 @@ dropped = [c for c in frame.columns if c not in preview.columns]
 if dropped:
     st.warning(f"Columns that would be dropped: {', '.join(dropped)}")
 
+original = st.session_state.get("original_frame")
+is_original = original is not None and frame.equals(original)
+if is_original:
+    st.caption("Current state: original loaded dataset. Cleaning has not changed it yet.")
+else:
+    st.caption("Current state: cleaned dataset. Restore returns to the original loaded dataset.")
+
 c_apply, c_reset = st.columns(2)
 with c_apply:
     if st.button("Apply cleaning", type="primary", width="stretch"):
-        st.session_state.current_frame = preview
-        st.session_state.cleaning_audit = audit
-        st.session_state.trained_model = None
-        st.session_state.training_metrics = None
-        st.session_state.pending_toast = "Cleaning applied. Previous training results were cleared because the data changed."
-        st.rerun()
+        if preview.equals(frame):
+            st.toast("Already applied: these choices change nothing.", icon=":material/info:")
+        else:
+            st.session_state.current_frame = preview
+            st.session_state.cleaning_audit = audit
+            st.session_state.trained_model = None
+            st.session_state.training_metrics = None
+            st.session_state.pending_toast = (
+                f"Cleaning applied: {audit['before']['rows']:,} to {audit['after']['rows']:,} rows, "
+                f"{audit['before']['missing_cells']:,} to {audit['after']['missing_cells']:,} missing cells."
+            )
+            st.rerun()
 with c_reset:
     if st.button("Restore original dataset", width="stretch"):
-        if st.session_state.get("original_frame") is not None:
-            st.session_state.current_frame = st.session_state.original_frame.copy(deep=True)
+        if original is None or is_original:
+            st.toast("Already original: nothing to restore.", icon=":material/info:")
+        else:
+            st.session_state.current_frame = original.copy(deep=True)
             st.session_state.trained_model = None
             st.session_state.training_metrics = None
             st.session_state.cleaning_audit = None
-            st.session_state.pending_toast = "Original dataset restored."
+            st.session_state.pending_toast = f"Original restored: {len(original):,} rows."
             st.rerun()
