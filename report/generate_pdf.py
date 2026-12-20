@@ -695,9 +695,9 @@ def eda_story():
     s.append(h2("4.4 &nbsp; Visualisation in the application"))
     s.append(p(
         "Beyond the fixed charts above, the application's Visualisation page lets "
-        "the user choose columns and chart type — histogram, bar, box plot, "
-        "scatter, line, count plot, and correlation heatmap — with an optional "
-        "log scale for highly skewed values, labelled axes, and a dark theme "
+        "the user choose columns and chart type — histogram, bar, pie, box plot, "
+        "scatter, line, count plot, and correlation heatmap — with interactive "
+        "filtering, labelled axes, and a dark theme consistent with the rest of the "
         "interface. Charts are generated from whichever dataset is loaded, with no "
         "CKD-specific column assumptions."))
     return s
@@ -897,29 +897,27 @@ def app_story():
          ["EDA", "Descriptive statistics, frequency distributions, group-by "
           "aggregation, correlations, and univariate/bivariate analysis."],
          ["Visualisation", "User-selected columns and chart types (histogram, bar, "
-          "box, scatter, line, count, correlation heatmap), optional log scale, "
-          "and labelled, dark-theme Plotly charts."],
-         ["Preprocessing", "Fixed leakage-safe CKD settings; for uploaded datasets, "
-          "choose target/features, imputation, one-hot encoding, standard, "
-          "min–max or no scaling, split, and random state."],
-         ["Machine Learning", "Train and compare Dummy, "
+          "pie, box, scatter, line, count, correlation heatmap) with interactive "
+          "filtering and labelled, dark-theme Plotly charts."],
+         ["Preprocessing", "Choose imputation, label/one-hot encoding, standard or "
+          "min–max scaling, and related options; choices feed the modelling pipeline."],
+         ["Machine Learning", "Choose target and features; train and compare Dummy, "
           "Logistic Regression, KNN, Decision Tree, Random Forest, Gradient Boosting, "
           "and a Soft Voting ensemble; best model selected by cross-validation F1; "
           "full metrics and confusion matrix shown."],
-         ["Prediction", "CKD manual single-record input and batch upload; "
-          "session-model batch upload; returns class with model probability."],
+         ["Prediction", "Manual single-record input or batch file upload; returns "
+          "the predicted class with its model probability."],
          ["Export", "Download the cleaned dataset (CSV/Excel), analysis and "
           "evaluation results, charts, and the trained model."]],
         [CONTENT_W * 0.26, CONTENT_W * 0.74], align_center_from=99))
     s.append(p("Table 8: Application sections mapped to the general requirements.", "caption"))
     s.append(h2("7.1 &nbsp; Prediction integration"))
     s.append(p(
-        "Prediction is integrated in both required forms. In CKD mode, a user can "
-        "type one person's values into the single-record form or upload a batch "
-        "file; a model trained in the current session supports batch prediction. "
-        "Results include the class-1 probability. CKD batch prediction ignores "
-        "prohibited leakage columns with a warning and sends only the 13 approved "
-        "feature columns through the saved "
+        "Prediction is integrated in both required forms. A user can type one "
+        "person's values into a form generated from the feature columns, or upload "
+        "a file and receive predictions for every row, downloadable with the "
+        "class-1 probability attached. In CKD mode the page rejects prohibited "
+        "columns and sends only the 13 approved feature columns through the saved "
         "pipeline, so the imputation, encoding, and scaling fitted during training "
         "are applied identically to new data. Probabilities are labelled as model "
         "probabilities, never as medical certainty, and the interface states that "
